@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #f0f0f0;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 20%;
+  transform: translateX(-50%);
+  display: flex;
+}
+
+footer {
+  position: absolute;
+  bottom: 40px;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  text-align: center;
+  width: 100%;
+}
+
+button {
+  margin: 20px 0;
+  padding: 20px 40px;
+  border-radius: 50px;
+  border: none;
+  font-size: calc(1em + 0.690625vw);
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 1.2s ease;
+}
+
+button:hover {
+  padding: 20px 50px;
+  color: white;
+  background-color: black;
+}
+
+.greeting {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 560px;
+  padding: 16px 20px 20px;
+  border-radius: 20px;
+  background: rgba(0, 30, 42, 0.55);
+  text-align: center;
+  color: white;
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.greeting__name {
+  font-size: 2.4rem;
+}
+
+.greeting__from {
+  font-size: 1.4rem;
+  margin-top: 0.75rem;
+}
+
+.greeting__name,
+.greeting__text,
+.greeting__from {
+  overflow-wrap: anywhere;
+}
+
+.greeting .button--write,
+.greeting .button--write:hover {
+  pointer-events: auto;
+  margin: 1.25rem 0 0;
+  padding: 12px 24px;
+  font: 600 1rem Arial, sans-serif;
+  color: #07303d;
+  background: #fff;
+}
+
+.greeting__text {
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+}
+
+@media only screen and (max-width: 600px) {
+  header {
+    width: 50%;
+  }
+  .greeting {
+    top: 32%;
+  }
+  .greeting__name {
+    font-size: 1.8rem;
+  }
+  .greeting__text {
+    font-size: 1.1rem;
+  }
+}
+
+.composer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(0, 20, 28, 0.6);
+  font-family: Arial, sans-serif;
+}
+
+.composer__card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 24px;
+  border-radius: 16px;
+  color: #07303d;
+  background: #fff;
+}
+
+.composer h2 {
+  margin: 0 32px 16px 0;
+  font-size: 1.3rem;
+}
+
+.composer p {
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+
+.composer label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.composer__label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.composer small {
+  font-weight: 400;
+}
+
+/* 16px stops iPhones from zooming in; user-select lets Safari accept typing */
+.composer input,
+.composer textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #8aa4ad;
+  border-radius: 8px;
+  font: 16px Arial, sans-serif;
+  color: inherit;
+  background: #fff;
+  resize: vertical;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.composer button,
+.composer button:hover,
+.composer__option {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 12px 16px;
+  border: 1px solid #8aa4ad;
+  border-radius: 999px;
+  font: 600 1rem Arial, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  color: #07303d;
+  background: #fff;
+}
+
+.composer .composer__main,
+.composer .composer__main:hover {
+  border-color: #b3261e;
+  color: #fff;
+  background: #b3261e;
+}
+
+.composer .composer__main:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.composer__row {
+  display: flex;
+  gap: 10px;
+}
+
+.composer .composer__close,
+.composer .composer__close:hover {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  margin: 0;
+  padding: 4px;
+  border: none;
+  font-size: 1.6rem;
+}
+
+.composer :focus-visible,
+.button--write:focus-visible {
+  outline: 3px solid #e0a800;
+  outline-offset: 2px;
+}
