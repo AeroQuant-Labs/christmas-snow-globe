@@ -24,6 +24,7 @@ header {
   width: 20%;
   transform: translateX(-50%);
   display: flex;
+  pointer-events: none;
 }
 
 footer {
@@ -78,7 +79,7 @@ button:hover {
   transition: opacity 0.4s ease, visibility 0.4s;
 }
 
-/* Out of the way while the visitor is inside the globe */
+/* Out of the way while the visitor zooms into the globe */
 .greeting--hidden {
   opacity: 0;
   visibility: hidden;

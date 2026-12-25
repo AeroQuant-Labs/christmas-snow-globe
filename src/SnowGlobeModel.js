@@ -17,7 +17,9 @@ import FireWorks from './FireWorks'
 import LumaWorld from './LumaWorld'
 import { globeText, titleFont } from './greeting'
 
-export default function SnowGlobeModel({ greeting, view, onInsideChange, ...props }) {
+const NEAR = 3.6
+
+export default function SnowGlobeModel({ greeting, view, onInsideChange, onNearChange, ...props }) {
   const { nodes, materials } = useGLTF('/snowglobe-transformed.glb')
   const footer = document.querySelector('.footer')
   const snowGlobeRef = useRef()
@@ -26,6 +28,7 @@ export default function SnowGlobeModel({ greeting, view, onInsideChange, ...prop
   const fireWorksRef = useRef()
   const [insideMesh, setInsideMesh] = useState(false)
   const wasInside = useRef(false)
+  const wasNear = useRef(false)
 
   const groupRef = useRef()
   const texture = useTexture('/epic.jpg')
@@ -61,7 +64,14 @@ export default function SnowGlobeModel({ greeting, view, onInsideChange, ...prop
 
     const intersections = raycaster.intersectObject(object)
 
-    // Tell the page when the camera goes in or out of the globe, so it can hide the message box
+    // The message box makes way as soon as the visitor zooms towards the globe (the camera rests at about 4.2)
+    const isNear = cameraPosition.length() < NEAR
+    if (isNear !== wasNear.current) {
+      wasNear.current = isNear
+      onNearChange(isNear)
+    }
+
+    // Tell the page when the camera goes in or out of the globe, so the button can say the right thing
     const isInside = intersections.length > 0
     if (isInside !== wasInside.current) {
       wasInside.current = isInside

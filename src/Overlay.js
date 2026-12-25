@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import Composer from './Composer'
 
-export default function Overlay({ inside, setInside, greeting, setGreeting, isRecipient }) {
+export default function Overlay({ inside, hideGreeting, setInside, greeting, setGreeting, isRecipient }) {
   const [writing, setWriting] = useState(false)
   // Kept here so closing the form never loses what was typed
   const [draft, setDraft] = useState({ to: '', message: '', from: '' })
@@ -13,7 +13,7 @@ export default function Overlay({ inside, setInside, greeting, setGreeting, isRe
       <header>
         <img draggable={false} width="100%" src="/merry_xmas.svg" alt="Merry Christmas" />
       </header>
-      <div className={inside ? 'greeting greeting--hidden' : 'greeting'} aria-hidden={inside}>
+      <div className={hideGreeting ? 'greeting greeting--hidden' : 'greeting'} aria-hidden={hideGreeting}>
         {greeting ? (
           <>
             {greeting.to && <div className="greeting__name" dir="auto">To {greeting.to}</div>}
