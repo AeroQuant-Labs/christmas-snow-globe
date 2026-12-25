@@ -13,22 +13,20 @@ export default function Overlay({ inside, setInside, greeting, setGreeting, isRe
       <header>
         <img draggable={false} width="100%" src="/merry_xmas.svg" alt="Merry Christmas" />
       </header>
-      {!inside && (
-        <div className="greeting">
-          {greeting ? (
-            <>
-              {greeting.to && <div className="greeting__name" dir="auto">To {greeting.to}</div>}
-              <div className="greeting__text" dir="auto">{greeting.message}</div>
-              {greeting.from && <div className="greeting__from" dir="auto">From {greeting.from}</div>}
-            </>
-          ) : (
-            <div className="greeting__text">Put a short message in a snow globe and send it to someone you love.</div>
-          )}
-          <button className="button--write" onClick={() => setWriting(true)}>
-            {isRecipient ? 'Send one to someone you love' : greeting ? 'Edit or share' : 'Write a message'}
-          </button>
-        </div>
-      )}
+      <div className={inside ? 'greeting greeting--hidden' : 'greeting'} aria-hidden={inside}>
+        {greeting ? (
+          <>
+            {greeting.to && <div className="greeting__name" dir="auto">To {greeting.to}</div>}
+            <div className="greeting__text" dir="auto">{greeting.message}</div>
+            {greeting.from && <div className="greeting__from" dir="auto">From {greeting.from}</div>}
+          </>
+        ) : (
+          <div className="greeting__text">Put a short message in a snow globe and send it to someone you love.</div>
+        )}
+        <button className="button--write" onClick={() => setWriting(true)}>
+          {isRecipient ? 'Send one to someone you love' : greeting ? 'Edit or share' : 'Write a message'}
+        </button>
+      </div>
       <footer className="footer">
         <button
           className="button--explore"

@@ -17,7 +17,7 @@ import FireWorks from './FireWorks'
 import LumaWorld from './LumaWorld'
 import { globeText, titleFont } from './greeting'
 
-export default function SnowGlobeModel({ greeting, ...props }) {
+export default function SnowGlobeModel({ greeting, view, onInsideChange, ...props }) {
   const { nodes, materials } = useGLTF('/snowglobe-transformed.glb')
   const footer = document.querySelector('.footer')
   const snowGlobeRef = useRef()
@@ -25,6 +25,7 @@ export default function SnowGlobeModel({ greeting, ...props }) {
   const internalWorldRef = useRef()
   const fireWorksRef = useRef()
   const [insideMesh, setInsideMesh] = useState(false)
+  const wasInside = useRef(false)
 
   const groupRef = useRef()
   const texture = useTexture('/epic.jpg')
@@ -42,14 +43,14 @@ export default function SnowGlobeModel({ greeting, ...props }) {
 
   useLayoutEffect(() => {
     gsap.to(camera.position, {
-      z: props.inside ? 0.1 : 3,
-      x: props.inside ? 0.1 : 3,
+      z: view.inside ? 0.1 : 3,
+      x: view.inside ? 0.1 : 3,
       ease: 'power3.inOut',
       duration: 1.8
     })
 
     return () => ctx.revert()
-  }, [props.inside])
+  }, [view])
 
   useFrame((state, delta) => {
     checkIntersection(snowGlobeRef.current, delta)
@@ -60,7 +61,14 @@ export default function SnowGlobeModel({ greeting, ...props }) {
 
     const intersections = raycaster.intersectObject(object)
 
-    if (intersections.length > 0) {
+    // Tell the page when the camera goes in or out of the globe, so it can hide the message box
+    const isInside = intersections.length > 0
+    if (isInside !== wasInside.current) {
+      wasInside.current = isInside
+      onInsideChange(isInside)
+    }
+
+    if (isInside) {
       setInsideMesh(false)
     } else {
       setInsideMesh(true)

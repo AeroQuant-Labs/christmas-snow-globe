@@ -36,6 +36,11 @@ footer {
   font-size: 12px;
   text-align: center;
   width: 100%;
+  pointer-events: none; /* scrolling here still moves the globe */
+}
+
+footer button {
+  pointer-events: auto;
 }
 
 button {
@@ -70,6 +75,13 @@ button:hover {
   font-family: 'Brush Script MT', 'Segoe Script', cursive;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
   pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+/* Out of the way while the visitor is inside the globe */
+.greeting--hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .greeting__name {
